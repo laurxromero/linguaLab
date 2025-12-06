@@ -1,0 +1,472 @@
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<script type="module">
+	import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+	createChat({
+		webhookUrl: 'https://laurxromero.app.n8n.cloud/webhook/3964a018-6c54-4ac7-9066-810fe52423e9/chat'
+	});
+</script>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinguaLab — Plataforma Multilingüe</title>
+
+  <!-- Paleta: oscuro elegante / acentos neutros -->
+  <style>
+    :root{
+      --bg:#000;           /* negro */
+      --card:#0f0f0f;      /* fondo de tarjetas */
+      --muted:#a9a9a9;     /* gris medio */
+      --muted-2:#6f6f6f;   /* gris oscuro */
+      --txt:#ffffff;       /* texto blanco */
+      --accent:#f6a623;    /* acento cálido */
+      --radius:12px;
+      --maxw:1100px;
+    }
+
+    /* Reset básico */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:var(--bg);
+      color:var(--txt);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Contenedor central */
+    .site{
+      max-width:var(--maxw);
+      margin:24px auto;
+      padding:20px;
+    }
+
+    /* Card */
+    .card{
+      background:linear-gradient(180deg, #0c0c0c 0%, var(--card) 100%);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Header */
+    header.header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:20px 28px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+    }
+
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:10px;
+      background:linear-gradient(135deg,#111,#1a1a1a);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:18px;
+      color:var(--txt);
+      border:1px solid rgba(255,255,255,0.04);
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:0.6px;
+    }
+
+    nav.mainnav{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    nav.mainnav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-size:14px;
+      padding:8px 12px;
+      border-radius:8px;
+    }
+    nav.mainnav a:hover{color:var(--txt); background:rgba(255,255,255,0.02)}
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:24px;
+      padding:28px;
+      align-items:center;
+    }
+
+    .hero .lead{
+      max-width:720px;
+    }
+    .eyebrow{
+      color:var(--muted);
+      font-weight:600;
+      font-size:13px;
+      margin-bottom:8px;
+      letter-spacing:0.6px;
+    }
+    .title{
+      margin:0 0 12px 0;
+      font-size:28px;
+      color:var(--txt);
+    }
+    .subtitle{
+      margin:0 0 18px 0;
+      color:var(--muted);
+    }
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.06);
+      cursor:pointer;
+      text-decoration:none;
+      font-weight:600;
+      font-size:14px;
+    }
+
+    .btn-primary{
+      background:var(--accent);
+      color:#000;
+    }
+
+    .btn-ghost{
+      background:transparent;
+      color:var(--txt);
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    /* Right column (imagen) */
+    .hero .media{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding:12px;
+      border-radius:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .hero img{
+      width:100%;
+      height:auto;
+      max-width:380px;
+      border-radius:10px;
+      display:block;
+      filter:contrast(0.98) brightness(0.95);
+    }
+
+    /* Grid de secciones */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:18px;
+      padding:20px 28px 32px 28px;
+    }
+
+    section.card-section{
+      background:transparent;
+      border-radius:10px;
+      padding:16px;
+    }
+
+    h2.section-title{
+      margin:0 0 10px 0;
+      font-size:18px;
+      color:var(--txt);
+    }
+    p.lead-muted{ color:var(--muted); margin:0 0 8px 0;}
+
+    ul.bullets{
+      margin:10px 0 0 0;
+      padding-left:18px;
+      color:var(--muted);
+    }
+
+    /* Actividades - tarjetas con imagen */
+    .activities{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .activity{
+      background:linear-gradient(180deg,#0b0b0b, #121212);
+      border-radius:10px;
+      padding:12px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .activity img{
+      width:64px;
+      height:64px;
+      object-fit:cover;
+      border-radius:8px;
+      flex-shrink:0;
+    }
+    .activity .txt{ color:var(--muted); font-size:14px }
+
+    /* Form / iframe area */
+    .embed{
+      width:100%;
+      border-radius:10px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.04);
+      background:#060606;
+    }
+
+    .embed iframe{
+      width:100%;
+      height:520px;
+      border:0;
+      display:block;
+    }
+
+    /* Agent area smaller */
+    .agent-wrap{
+      padding:0;
+    }
+
+    /* Footer */
+    footer.sitefoot{
+      padding:18px 28px;
+      color:var(--muted-2);
+      font-size:13px;
+      border-top:1px solid rgba(255,255,255,0.02);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr; }
+      .hero img{ max-width:100%; }
+      .site{ padding:12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site">
+
+    <div class="card">
+
+      <!-- HEADER -->
+      <header class="header" role="banner">
+        <div class="brand" aria-label="LinguaLab">
+          <div class="logo" aria-hidden="true">LL</div>
+          <div>
+            <h1>LinguaLab</h1>
+            <div style="font-size:12px; color:var(--muted)">Plataforma de Prácticas Multilingües</div>
+          </div>
+        </div>
+
+        <nav class="mainnav" aria-label="Navegación principal">
+          <a href="#about">Qué es</a>
+          <a href="#program">Programa</a>
+          <a href="#register">Registro</a>
+          <a href="#agent">Asistente</a>
+        </nav>
+      </header>
+
+      <!-- HERO -->
+      <main class="hero" role="main" aria-labelledby="hero-title">
+        <div class="lead">
+          <div class="eyebrow">Proyecto académico • LinguaLab</div>
+          <h2 id="hero-title" class="title">Aprende idiomas con práctica real y soporte 24/7</h2>
+          <p class="subtitle">
+            Retos semanales, tutorías cortas, materiales interactivos y un asistente inteligente que te guía usando
+            el contexto del programa.
+          </p>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#register">Regístrate gratis</a>
+            <a class="btn btn-ghost" href="#program">Ver programa</a>
+          </div>
+        </div>
+
+        <div class="media" aria-hidden="true">
+          <!-- Imagen hero ilustrativa (Unsplash: estudiantes online / aprendizaje) -->
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="Estudiantes practicando idiomas en línea" />
+        </div>
+      </main>
+
+      <!-- GRID: Descripción + Form + Agent -->
+      <div class="grid" role="region" aria-label="Contenido principal">
+
+        <!-- Left column: Qué es y objetivos -->
+        <section id="about" class="card-section" aria-labelledby="about-title">
+          <h2 id="about-title" class="section-title">¿Qué es LinguaLab?</h2>
+          <p class="lead-muted">
+            LinguaLab es una plataforma diseñada para estudiantes internacionales que buscan mejorar sus habilidades
+            en idiomas mediante actividades guiadas, prácticas orales y soporte de un asistente inteligente.
+            Esta iniciativa universitaria ofrece retos semanales, tutorías, materiales descargables y seguimiento personalizado.
+          </p>
+
+          <h3 style="margin-top:12px; color:var(--muted); font-size:15px;">Objetivos</h3>
+          <ul class="bullets">
+            <li>Mejorar competencias comunicativas orales y escritas.</li>
+            <li>Acompañar la adaptación cultural y académica.</li>
+            <li>Ofrecer tutorías personalizadas y materiales relevantes.</li>
+          </ul>
+
+          <h3 style="margin-top:12px; color:var(--muted); font-size:15px;">Actividades destacadas</h3>
+          <div class="activities">
+            <div class="activity">
+              <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=400&q=60" alt="Retos semanales" />
+              <div>
+                <strong style="color:var(--txt); display:block">Retos semanales</strong>
+                <div class="txt">Temas guiados con tareas prácticas para mejorar fluidez.</div>
+              </div>
+            </div>
+
+            <div class="activity">
+              <img src="https://images.unsplash.com/photo-1584697964154-5f9834bd1d1f?auto=format&fit=crop&w=400&q=60" alt="Tutorías personalizadas" />
+              <div>
+                <strong style="color:var(--txt); display:block">Tutorías personalizadas</strong>
+                <div class="txt">Sesiones con tutores para pronunciación y dudas específicas.</div>
+              </div>
+            </div>
+
+            <div class="activity">
+              <img src="https://images.unsplash.com/photo-1526378721140-6b0f6b6b5ee9?auto=format&fit=crop&w=400&q=60" alt="Material descargable" />
+              <div>
+                <strong style="color:var(--txt); display:block">Material descargable</strong>
+                <div class="txt">Guías, lecturas y ejercicios para autoaprendizaje.</div>
+              </div>
+            </div>
+
+            <div class="activity">
+              <img src="https://images.unsplash.com/photo-1555949963-aa79dcee9812?auto=format&fit=crop&w=400&q=60" alt="Asistente Inteligente" />
+              <div>
+                <strong style="color:var(--txt); display:block">Asistente 24/7</strong>
+                <div class="txt">Soporte inicial y respuestas basadas en el contexto del sitio.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right column: Formulario embed (Make flow: Registro -> Sheets -> Gmail) -->
+        <section id="register" class="card-section" aria-labelledby="register-title">
+          <h2 id="register-title" class="section-title">Registro</h2>
+          <p class="lead-muted">Completa el formulario para unirte a LinguaLab. Recibirás un correo de bienvenida con información para iniciar.</p>
+
+          <div class="embed" aria-hidden="false">
+            <!-- FORMULARIO: tu enlace de Google Forms embebido -->
+            <!-- He convertido el link de vista a la versión embebida (embedded=true) -->
+            <iframe
+              src="https://docs.google.com/forms/d/e/1FAIpQLSfYhBMkdz_6jwxsjlEl_pQhLAkvZ2kM9NpXmtu9Oxx4RPnmTA/viewform?embedded=true"
+              title="Formulario de registro LinguaLab">
+              Cargando formulario…
+            </iframe>
+          </div>
+
+          <p style="margin-top:10px; color:var(--muted); font-size:13px;">
+            Nota: este formulario debe conectarse a Make (o n8n) para:
+            <strong>Guardar en Google Sheets</strong> y <strong>Enviar correo automático (Gmail)</strong>.
+          </p>
+        </section>
+
+        <!-- Segunda fila: Programa + Agente -->
+        <section class="card-section" aria-labelledby="program-title">
+          <h2 id="program-title" class="section-title">Programa y actividades</h2>
+          <p class="lead-muted">Estructura de ejemplo del programa:</p>
+          <ul class="bullets">
+            <li>Retos semanales de conversación (temas variados).</li>
+            <li>Tutorías personalizadas breves.</li>
+            <li>Material de lectura, pronunciación y práctica guiada.</li>
+            <li>Evaluación formativa y retroalimentación continua.</li>
+          </ul>
+
+          <h3 style="margin-top:12px; color:var(--muted); font-size:15px;">KPIs sugeridos</h3>
+          <ul class="bullets">
+            <li>Tasa de registros.</li>
+            <li>Porcentaje de correos de bienvenida enviados correctamente.</li>
+            <li>Errores detectados en los flujos.</li>
+            <li>Tiempo promedio de respuesta del agente.</li>
+          </ul>
+        </section>
+
+        <section id="agent" class="card-section agent-wrap" aria-labelledby="agent-title">
+          <h2 id="agent-title" class="section-title">Asistente LinguaLab (IA)</h2>
+          <p class="lead-muted">El agente responde preguntas en el contexto de la página (actividades, inscripción, retos, idiomas disponibles).</p>
+
+          <div class="embed" aria-label="Agente IA embebido">
+            <!-- ESPACIO PARA AGENTE (n8n embed o iframe) -->
+            <!-- Reemplaza la URL por el iframe o widget que te entregue n8n (o deja tu webhook + frontend chat) -->
+            <iframe
+              src="https://tuservidor-n8n.cloud/iframe/chat"
+              title="Agente LinguaLab">
+              Cargando agente…
+            </iframe>
+          </div>
+
+          <p style="margin-top:10px; color:var(--muted); font-size:13px;">
+            Recomendación: en n8n, crea un nodo <strong>AI Agent</strong> y carga como contexto el contenido de la sección "Qué es LinguaLab" y "Programa". Mantén memoria mínima del usuario (nombre).
+          </p>
+        </section>
+
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="sitefoot" role="contentinfo">
+        <div>© <strong>LinguaLab</strong> — Proyecto académico</div>
+        <div style="color:var(--muted); font-size:13px;">
+          <span>Entrega: carpeta con <em>index.html</em>, <em>agente.json</em> y <em>escenario-make.json</em></span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Pequeño JS para navegación smooth -->
+  <script>
+    (function(){
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', e=>{
+          const href = a.getAttribute('href');
+          if(href.length>1){
+            e.preventDefault();
+            const el = document.querySelector(href);
+            if(el){
+              el.scrollIntoView({behavior:'smooth', block:'start'});
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
